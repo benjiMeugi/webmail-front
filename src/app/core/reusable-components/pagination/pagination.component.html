@@ -1,0 +1,58 @@
+<div
+    class="min-h-14 shrink-0 flex flex-wrap items-center justify-between px-4 py-2 border-t border-[var(--color-line)] bg-[var(--color-paper)] gap-y-2 gap-x-3">
+
+    <!-- Sélecteur "par page" -->
+    <div class="flex items-center gap-2 shrink-0">
+        <span class="text-xs text-[var(--color-muted)]">Par page</span>
+        <select [value]="perPage" (change)="onPerPageChange($event)"
+            class="text-xs bg-white border border-[var(--color-line)] rounded-md px-2 py-1.5 outline-none focus:border-[var(--color-accent)] cursor-pointer">
+            @for (option of perPageOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+            }
+        </select>
+    </div>
+
+    <!-- Indicateur "X–Y sur Z" -->
+    <span class="text-xs text-[var(--color-muted)] font-display shrink-0">
+        {{ rangeStart }}–{{ rangeEnd }} sur {{ total }}
+    </span>
+
+    <!-- Contrôles de navigation -->
+    <div class="flex items-center gap-1 mx-auto sm:mx-0">
+        <button type="button" (click)="pageChange.emit(1)" [disabled]="isFirstPage"
+            class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+            aria-label="Première page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <button type="button" (click)="pageChange.emit(currentPage - 1)" [disabled]="isFirstPage"
+            class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+            aria-label="Page précédente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <span class="px-2 text-xs font-display font-medium text-[var(--color-ink)] whitespace-nowrap">
+            Page {{ currentPage }} / {{ lastPage }}
+        </span>
+
+        <button type="button" (click)="pageChange.emit(currentPage + 1)" [disabled]="isLastPage"
+            class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+            aria-label="Page suivante">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <button type="button" (click)="pageChange.emit(lastPage)" [disabled]="isLastPage"
+            class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+            aria-label="Dernière page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 17l5-5-5-5M6 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+</div>

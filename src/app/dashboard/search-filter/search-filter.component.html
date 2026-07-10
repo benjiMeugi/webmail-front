@@ -1,0 +1,53 @@
+<div
+    class="absolute top-full right-0 mt-1.5 w-80 bg-white border border-[var(--color-line)] rounded-lg shadow-lg z-20 p-4">
+
+    <div class="mb-3">
+        <label class="block text-xs font-medium text-[var(--color-muted)] mb-1.5">Recherche</label>
+        <input type="text" [(ngModel)]="query" placeholder="Mots-clés..."
+            class="w-full px-3 py-2 text-sm bg-[var(--color-paper)] border border-[var(--color-line)] rounded-md outline-none focus:border-[var(--color-accent)] focus:bg-white transition-colors placeholder:text-[var(--color-muted)]" />
+    </div>
+
+    <div class="mb-3">
+        <span class="block text-xs font-medium text-[var(--color-muted)] mb-1.5">Rechercher dans</span>
+        <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex items-center gap-2 text-sm text-[var(--color-ink)] cursor-pointer">
+                <input type="checkbox" [(ngModel)]="scopeSubject" class="accent-[var(--color-accent)]" />
+                Objet
+            </label>
+            <label class="flex items-center gap-2 text-sm text-[var(--color-ink)] cursor-pointer">
+                <input type="checkbox" [(ngModel)]="scopeBody" class="accent-[var(--color-accent)]" />
+                Corps
+            </label>
+            <label class="flex items-center gap-2 text-sm text-[var(--color-ink)] cursor-pointer">
+                <input type="checkbox" [(ngModel)]="scopeFrom" class="accent-[var(--color-accent)]" />
+                Expéditeur
+            </label>
+            <label class="flex items-center gap-2 text-sm text-[var(--color-ink)] cursor-pointer">
+                <input type="checkbox" [(ngModel)]="scopeTo" class="accent-[var(--color-accent)]" />
+                Destinataire
+            </label>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <span class="block text-xs font-medium text-[var(--color-muted)] mb-1.5">Période</span>
+        <div class="flex items-center gap-2">
+            <input type="date" [(ngModel)]="dateFrom"
+                class="flex-1 px-2.5 py-1.5 text-sm bg-[var(--color-paper)] border border-[var(--color-line)] rounded-md outline-none focus:border-[var(--color-accent)]" />
+            <span class="text-xs text-[var(--color-muted)]">à</span>
+            <input type="date" [(ngModel)]="dateTo"
+                class="flex-1 px-2.5 py-1.5 text-sm bg-[var(--color-paper)] border border-[var(--color-line)] rounded-md outline-none focus:border-[var(--color-accent)]" />
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <button type="button" (click)="onReset()"
+            class="flex-1 px-3 py-2 text-sm font-medium border border-[var(--color-line)] rounded-md hover:bg-[var(--color-sidebar)] transition-colors">
+            Réinitialiser
+        </button>
+        <button type="button" (click)="onSubmit()"
+            class="flex-1 px-3 py-2 text-sm font-medium bg-[var(--color-accent)] text-white rounded-md hover:bg-[var(--color-accent-hover)] transition-colors">
+            Rechercher
+        </button>
+    </div>
+</div>

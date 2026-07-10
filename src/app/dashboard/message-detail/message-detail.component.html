@@ -1,0 +1,124 @@
+<section class="flex-1 flex flex-col overflow-hidden bg-white">
+  <div class="h-12 shrink-0 flex items-center justify-between px-5 border-b border-[var(--color-line)]">
+    <div class="flex items-center gap-1">
+      <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]"
+        aria-label="Archiver">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]"
+        aria-label="Supprimer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+
+
+    </div>
+    <!-- <div class="flex items-center gap-1">
+      <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]" aria-label="Message précédent">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]" aria-label="Message suivant">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div> -->
+  </div>
+
+  <div class="flex-1 overflow-y-auto scrollbar-thin">
+    @if (data) {
+    <div class="max-w-2xl mx-auto px-8 py-6">
+      <h1 class="font-display text-xl font-semibold mb-4">{{ data.subject }}</h1>
+
+      <div class="flex items-start gap-3 pb-4 border-b border-[var(--color-line)]">
+        <div
+          class="w-10 h-10 rounded-full bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-semibold font-display shrink-0">
+          {{ data.from.charAt(0) }}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between">
+            <!-- fromName -->
+            <span class="text-sm font-semibold">{{ data.from }}</span>
+            <span class="text-xs text-[var(--color-muted)] font-display">{{ data.created_at | relativeDate }}</span>
+          </div>
+          <span class="text-xs text-[var(--color-muted)]">à moi</span>
+        </div>
+      </div>
+
+      <div class="mt-5 text-sm leading-relaxed space-y-4 text-[var(--color-ink)]">
+        @for (paragraph of data.body_text.split('\n\n'); track $index) {
+        <p style="white-space: pre-line">{{ paragraph }}</p>
+        }
+      </div>
+
+      @if (data.attachements?.length) {
+      <div class="mt-6 flex flex-wrap gap-3">
+        @for (file of data.attachements; track file.id) {
+        <div class="flex items-center gap-2 p-3 bg-[var(--color-sidebar)] rounded-lg max-w-xs">
+          <div
+            class="w-9 h-9 bg-white rounded flex items-center justify-center shrink-0 border border-[var(--color-line)]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-muted)" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M14 2v6h6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-medium truncate">{{ file.filename }}</p>
+            <p class="text-xs text-[var(--color-muted)]">{{ file.size }}</p>
+          </div>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button type="button" (click)="openFile(file)"
+              class="p-1.5 rounded hover:bg-white text-[var(--color-muted)]" aria-label="Aperçu">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <!-- <button type="button" (click)="downloadFileDirect(file)"
+              class="p-1.5 rounded hover:bg-white text-[var(--color-muted)]" aria-label="Télécharger">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button> -->
+          </div>
+        </div>
+        }
+      </div>
+      }
+
+      <app-file-viewer />
+
+      <!-- <div class="mt-8 flex gap-2">
+          <button
+            type="button"
+            (click)="reply.emit()"
+            class="px-4 py-2 text-sm font-medium border border-[var(--color-line)] rounded-md hover:bg-[var(--color-sidebar)] transition-colors"
+          >
+            Répondre
+          </button>
+          <button
+            type="button"
+            (click)="forward.emit()"
+            class="px-4 py-2 text-sm font-medium border border-[var(--color-line)] rounded-md hover:bg-[var(--color-sidebar)] transition-colors"
+          >
+            Transférer
+          </button>
+        </div> -->
+    </div>
+    } @else {
+    <div class="h-full flex items-center justify-center text-sm text-[var(--color-muted)]">
+      Sélectionnez un message pour l'afficher
+    </div>
+    }
+  </div>
+</section>

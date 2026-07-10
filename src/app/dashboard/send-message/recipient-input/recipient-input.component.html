@@ -1,0 +1,50 @@
+<div class="relative" (focusout)="onBlurContainer($event)">
+    <div class="flex items-start border-b border-[var(--color-line)] py-2.5">
+        <label class="text-sm text-[var(--color-muted)] w-16 shrink-0 pt-1.5">{{ label }}</label>
+        <div class="flex-1 flex flex-wrap items-center gap-1.5">
+            @for (contact of selecteds; track contact.id) {
+            <span
+                class="chip chip-- inline-flex items-center gap-1.5 rounded-full pl-1 pr-2 py-1 text-sm">
+                <span
+                    class="chip-avatar chip-avatar-- w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold font-display shrink-0">
+                    {{ contact.initials }}
+                </span>
+                {{ contact.name }}
+                <button type="button" (click)="remove(contact)"
+                    class="text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                    [attr.aria-label]="'Retirer ' + contact.name">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </span>
+            }
+            <input type="text" [value]="queryText()" (input)="onInput($event)"
+                (focus)="onFocus()" [placeholder]="placeholder"
+                class="flex-1 min-w-[140px] text-sm outline-none placeholder:text-[var(--color-muted)] py-1" />
+        </div>
+        <ng-content select="[ccButtons]"></ng-content>
+    </div>
+
+    @if (isOpen()) {
+    <div
+        class="absolute left-16 right-0 top-full mt-1 bg-white border border-[var(--color-line)] rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto scrollbar-thin">
+        @for (contact of contact; track contact.id) {
+        <button type="button" (click)="pick(contact)"
+            class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[var(--color-sidebar)] text-left">
+            <span
+                class="chip-avatar chip-avatar-- w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold font-display shrink-0">
+                {{ contact.initials }}
+            </span>
+            <span class="min-w-0">
+                <span class="block text-sm font-medium truncate">{{ contact.name }}</span>
+                <span class="block text-xs text-[var(--color-muted)] truncate">{{ contact.email }}</span>
+            </span>
+        </button>
+        } @empty {
+        <div class="px-3 py-3 text-sm text-[var(--color-muted)]">Aucun contact trouvé</div>
+        }
+    </div>
+    }
+</div>

@@ -1,1 +1,89 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* =========================================================
+   VARIABLES GLOBALES — modifie uniquement ici pour changer
+   toute la palette de l'application.
+   ========================================================= */
+:root {
+  --color-paper: #FAFAF7;
+  --color-ink: #1C1B1A;
+  --color-line: #E4E1DA;
+  --color-sidebar: #F1EFE9;
+  --color-accent: #FF5A1F;
+  --color-accent-hover: #E64F1A;
+  --color-accent-dim: #FFE7DA;
+  --color-success: #1A7F5A;
+  --color-success-dim: #E1F2EA;
+  --color-muted: #79766C;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.folder-btn {
+  color: var(--color-ink);
+}
+.folder-btn:hover {
+  background: var(--color-line);
+}
+.folder-btn--active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.folder-btn--active .folder-count {
+  background: var(--color-accent);
+  color: white;
+}
+.folder-count {
+  color: var(--color-muted);
+}
+
+// .message-item:hover {
+//   background: none;
+// }
+.message-item--active {
+  background: var(--color-accent-dim);
+}
+
+.chip {
+  white-space: nowrap;
+  background: var(--color-sidebar);
+}
+
+.chip-avatar--accent {
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+.chip-avatar--success {
+  background: var(--color-success-dim);
+  color: var(--color-success);
+}
+.chip-avatar--muted {
+  background: var(--color-sidebar);
+  color: var(--color-muted);
+}

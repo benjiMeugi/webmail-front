@@ -1,0 +1,106 @@
+<section class="w-[380px] shrink-0 border-r border-[var(--color-line)] flex flex-col h-full min-h-0 relative">
+    <app-spinner-loader-overlay [isLoading]="isLoading" />
+
+    <div class="h-12 shrink-0 flex items-center justify-between px-4 border-b border-[var(--color-line)]">
+        <h2 class="font-display font-semibold text-base">{{ folder?.name }}</h2>
+        <div class="flex items-center gap-1">
+            <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]"
+                aria-label="Actualiser" (click)="getData()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <!-- <button type="button" class="p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]"
+                aria-label="Filtrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button> -->
+
+            <!-- <div class="relative" (focusout)="closeFilterPanelIfOutside($event)">
+
+                <button type="button" (click)="toggleFilterPanel()" [class]="isFilterPanelOpen || activeFilters
+          ? 'p-1.5 rounded bg-[var(--color-accent-dim)] text-[var(--color-accent)]'
+          : 'p-1.5 rounded hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]'" aria-label="Filtrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+         
+            </div> -->
+
+            <button type="button" (click)="getData('unread')" class="p-1.5 rounded hover:bg-[var(--color-sidebar)]"
+                aria-label="Filtrer" [class]="isUnreadFilterActive
+    ? 'p-1.5 rounded transition-colors bg-[var(--color-accent-dim)] text-[var(--color-accent)]'
+    : 'p-1.5 rounded transition-colors hover:bg-[var(--color-sidebar)] text-[var(--color-muted)]'">
+
+                <svg xwidth="15" height="15" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+            </button>
+
+        </div>
+    </div>
+
+
+
+    <ul class="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
+        
+        @for (item of paginatedData.data; track item.id) {
+        <li>
+            <app-message-list-item [data]="item" [isActive]="this.message?.id === item.id"
+                (select)="onSelectMessageId($event)" />
+        </li>
+        } @empty {
+        <li class="px-4 py-10 text-center text-sm text-[var(--color-muted)]">Aucun message dans ce dossier</li>
+        }
+    </ul>
+
+    @if (paginatedData.total > 0) {
+    <app-pagination [currentPage]="paginatedData.current_page" [lastPage]="paginatedData.last_page"
+        [perPage]="paginatedData.per_page" [total]="paginatedData.total" (pageChange)="onPageChange($event)"
+        (perPageChange)="onPerPageChange($event)" />
+    }
+</section>
+
+
+<!-- @if (isFilterPanelOpen) {
+        <app-search-filter (search)="onSearchSubmit($event)" (closed)="isFilterPanelOpen = false" />
+        }
+
+        @if (activeFilters && (activeFilters.query || activeFilters.dateFrom)) {
+        <div class="flex items-center gap-1.5 px-4 py-2 border-b border-[var(--color-line)] flex-wrap">
+            @if (activeFilters.query) {
+            <span
+                class="inline-flex items-center gap-1 bg-[var(--color-sidebar)] text-xs px-2 py-1 rounded-full">
+                "{{ activeFilters.query }}"
+                <button type="button" (click)="removeFilter('query')" aria-label="Retirer le filtre texte">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </span>
+            }
+            @if (activeFilters.dateFrom || activeFilters.dateTo) {
+            <span
+                class="inline-flex items-center gap-1 bg-[var(--color-sidebar)] text-xs px-2 py-1 rounded-full">
+                {{ activeFilters.dateFrom || '...' }} → {{ activeFilters.dateTo || '...' }}
+                <button type="button" (click)="removeFilter('date')" aria-label="Retirer le filtre date">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </span>
+            }
+            <button type="button" (click)="clearAllFilters()"
+                class="text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)] ml-1">
+                Tout effacer
+            </button>
+        </div>
+        } -->
